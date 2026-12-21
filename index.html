@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>织星物语 · 星座连线</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-mode="home">
+  <canvas id="night" aria-hidden="true"></canvas>
+  <canvas id="sky" aria-label="星空画布，点按或拖动连接星星"></canvas>
+  <header>
+    <button id="library" class="glass"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21M5 10L6 9 9 12M15 14L18 10"/></svg>星座图鉴 <span id="total">0/51</span></button>
+    <button class="glass icon" id="sound" aria-label="关闭声音"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+  </header>
+  <section id="home">
+    <h1>织星物语</h1>
+    <p>连起星辰，发现你的专属星座</p>
+    <button class="gold" id="start"><span>✦</span> 开始连星 <span>✦</span></button>
+  </section>
+  <section id="play" hidden>
+    <div id="hint"></div>
+    <div class="bar">
+      <button id="undo" class="glass icon" aria-label="撤销一笔" title="撤销一笔"><svg viewBox="0 0 24 24"><path d="M4 3V10H11M4 10A8 8 0 1 1 5 17"/></svg></button>
+      <button id="clear" class="glass icon" aria-label="清除连线" title="清除连线"><svg viewBox="0 0 24 24"><path d="M3 6H21M9 6V3H15V6M5 6L7 21H17L19 6M10 10V17M14 10V17"/></svg></button>
+      <output id="meter">0 / 15</output>
+      <button class="gold" id="name">✦ 揭晓星座</button>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <div id="story">
+      <div id="match"></div>
+      <h2><span id="title"></span><button id="edit" aria-label="改名" title="改名"><svg viewBox="0 0 24 24"><path d="M4 15L16 3L21 8L9 20L3 21ZM13 6L18 11"/></svg></button></h2>
+      <p id="legend"></p>
+    </div>
+    <div class="bar">
+      <button id="save" class="glass"><svg viewBox="0 0 24 24"><path d="M12 3V15L7 10M12 15L17 10M4 15V21H20V15"/></svg>保存星图</button>
+      <button id="again" class="gold">再画一次</button>
+    </div>
+  </section>
+  <dialog id="book">
+    <div class="row">
+      <button id="collection">星座图鉴</button><button id="history">我的星图</button>
+      <button id="closeBook" class="icon" aria-label="关闭">×</button>
+    </div>
+    <p id="stats"></p>
+    <div id="entries"></div>
+  </dialog>
+  <dialog id="rename">
+    <form>
+      <label for="custom">给星座起个名字</label>
+      <div class="field"><input autocomplete="off" id="custom" required maxlength="8">座</div>
+      <div class="row"><button id="cancel" class="glass" type="button">取消</button><button type="submit" class="gold">确定</button></div>
+    </form>
+  </dialog>
+</main>
+<script src="atlas.js"></script>
+<script src="sky.js"></script>
+<script src="match.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
